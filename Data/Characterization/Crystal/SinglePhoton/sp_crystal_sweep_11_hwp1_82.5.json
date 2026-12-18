@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 82.5,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 270932,
+      "singles_idler": 966106,
+      "coincidences": 43400,
+      "accidentals": 83.75968985344,
+      "hwp1_read_deg": 211.65569196428572,
+      "hwp1_dev_deg": -0.004308035714274183,
+      "qwp0_read_deg": 119.267578125,
+      "qwp0_dev_deg": -0.00242187499998181,
+      "hwp0_read_deg": 58.181082589285715,
+      "hwp0_dev_deg": -0.00891741071427532,
+      "hwp1_dev_after_deg": -0.0017968749999965894,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.00891741071427532,
+      "t_start_s": 364.56
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 27741,
+      "singles_idler": 962690,
+      "coincidences": 4347,
+      "accidentals": 8.5459146528,
+      "hwp1_read_deg": 211.65318080357142,
+      "hwp1_dev_deg": -0.006819196428580199,
+      "qwp0_read_deg": 119.27008928571429,
+      "qwp0_dev_deg": 8.928571429578369e-05,
+      "hwp0_read_deg": 103.19112723214286,
+      "hwp0_dev_deg": 0.0011272321428634768,
+      "hwp1_dev_after_deg": -0.004308035714274183,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": 0.0011272321428634768,
+      "t_start_s": 370.88
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 135901,
+      "singles_idler": 960951,
+      "coincidences": 20449,
+      "accidentals": 41.790144592320004,
+      "hwp1_read_deg": 211.65318080357142,
+      "hwp1_dev_deg": -0.006819196428580199,
+      "qwp0_read_deg": 164.27260044642858,
+      "qwp0_dev_deg": 0.002600446428601799,
+      "hwp0_read_deg": 73.13253348214286,
+      "hwp0_dev_deg": 0.007533482142861203,
+      "hwp1_dev_after_deg": -0.004308035714274183,
+      "qwp0_dev_after_deg": -0.00242187499998181,
+      "hwp0_dev_after_deg": 0.010044642857138797,
+      "t_start_s": 383.29
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 147141,
+      "singles_idler": 942761,
+      "coincidences": 24272,
+      "accidentals": 44.390014816320004,
+      "hwp1_read_deg": 211.65318080357142,
+      "hwp1_dev_deg": -0.006819196428580199,
+      "qwp0_read_deg": 74.26506696428571,
+      "qwp0_dev_deg": -0.004933035714287826,
+      "hwp0_read_deg": 110.76478794642857,
+      "hwp0_dev_deg": 0.009787946428559735,
+      "hwp1_dev_after_deg": -0.004308035714274183,
+      "qwp0_dev_after_deg": -0.004933035714287826,
+      "hwp0_dev_after_deg": 0.009787946428559735,
+      "t_start_s": 389.87
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.14344356713510797,
+      "sy": -0.016692148197792533,
+      "sz": 0.817915261691834
+    },
+    "stokes_err": {
+      "sx": 0.007195743593244321,
+      "sy": 0.007894522204983271,
+      "sz": 0.0026205841522065937
+    },
+    "purity": 0.8449200300361613,
+    "purity_err": 0.0023488564968288765,
+    "rho_real": [
+      [
+        0.9089576308459171,
+        0.07172178356755399
+      ],
+      [
+        0.07172178356755399,
+        0.09104236915408298
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        0.008346074098896266
+      ],
+      [
+        -0.008346074098896266,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.08471694590546953,
+      0.9152830540945305
+    ]
+  }
+}

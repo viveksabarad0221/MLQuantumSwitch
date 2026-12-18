@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 0.0,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 295567,
+      "singles_idler": 962254,
+      "coincidences": 47166,
+      "accidentals": 91.01136896576,
+      "hwp1_read_deg": 129.16155133928572,
+      "hwp1_dev_deg": 0.0015513392857258168,
+      "qwp0_read_deg": 119.27511160714286,
+      "qwp0_dev_deg": 0.005111607142850971,
+      "hwp0_read_deg": 58.19614955357143,
+      "hwp0_dev_deg": 0.006149553571447086,
+      "hwp1_dev_after_deg": 0.0015513392857258168,
+      "qwp0_dev_after_deg": 0.007622767857128565,
+      "hwp0_dev_after_deg": 0.011171875000002274,
+      "t_start_s": 8.25
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 3125,
+      "singles_idler": 961593,
+      "coincidences": 209,
+      "accidentals": 0.961593,
+      "hwp1_read_deg": 129.1640625,
+      "hwp1_dev_deg": 0.004062500000003411,
+      "qwp0_read_deg": 119.27511160714286,
+      "qwp0_dev_deg": 0.005111607142850971,
+      "hwp0_read_deg": 103.16852678571429,
+      "hwp0_dev_deg": -0.021473214285720132,
+      "hwp1_dev_after_deg": 0.004062500000003411,
+      "qwp0_dev_after_deg": 0.005111607142850971,
+      "hwp0_dev_after_deg": -0.021473214285720132,
+      "t_start_s": 14.51
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 137220,
+      "singles_idler": 961556,
+      "coincidences": 21711,
+      "accidentals": 42.222308582400004,
+      "hwp1_read_deg": 129.1640625,
+      "hwp1_dev_deg": 0.004062500000003411,
+      "qwp0_read_deg": 164.27511160714286,
+      "qwp0_dev_deg": 0.005111607142879393,
+      "hwp0_read_deg": 73.13253348214286,
+      "hwp0_dev_deg": 0.007533482142861203,
+      "hwp1_dev_after_deg": 0.006573660714281004,
+      "qwp0_dev_after_deg": 0.005111607142879393,
+      "hwp0_dev_after_deg": 0.012555803571444812,
+      "t_start_s": 26.89
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 148659,
+      "singles_idler": 961366,
+      "coincidences": 23800,
+      "accidentals": 45.733026622080004,
+      "hwp1_read_deg": 129.16155133928572,
+      "hwp1_dev_deg": 0.0015513392857258168,
+      "qwp0_read_deg": 74.26255580357143,
+      "qwp0_dev_deg": -0.007444196428565419,
+      "hwp0_read_deg": 110.74720982142857,
+      "hwp0_dev_deg": -0.007790178571440265,
+      "hwp1_dev_after_deg": 0.004062500000003411,
+      "qwp0_dev_after_deg": -0.007444196428565419,
+      "hwp0_dev_after_deg": -0.005279017857134249,
+      "t_start_s": 33.58
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.08344063324538259,
+      "sy": -0.00474934036939314,
+      "sz": 0.9911767810026385
+    },
+    "stokes_err": {
+      "sx": 0.0076633516318355575,
+      "sy": 0.008015267873467732,
+      "sz": 0.000620323635051
+    },
+    "purity": 0.9947081533545437,
+    "purity_err": 0.0008817734665894305,
+    "rho_real": [
+      [
+        0.9955883905013192,
+        0.041720316622691295
+      ],
+      [
+        0.041720316622691295,
+        0.004411609498680746
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        0.00237467018469657
+      ],
+      [
+        -0.00237467018469657,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.002652961527595094,
+      0.9973470384724048
+    ]
+  }
+}

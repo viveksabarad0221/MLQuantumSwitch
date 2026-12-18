@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 7.5,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 280221,
+      "singles_idler": 961269,
+      "coincidences": 44785,
+      "accidentals": 86.19768334368,
+      "hwp1_read_deg": 136.67996651785714,
+      "hwp1_dev_deg": 0.019966517857142208,
+      "qwp0_read_deg": 119.27008928571429,
+      "qwp0_dev_deg": 8.928571429578369e-05,
+      "hwp0_read_deg": 58.181082589285715,
+      "hwp0_dev_deg": -0.00891741071427532,
+      "hwp1_dev_after_deg": 0.017455357142864614,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.00891741071427532,
+      "t_start_s": 40.77
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 17076,
+      "singles_idler": 960284,
+      "coincidences": 2348,
+      "accidentals": 5.24729906688,
+      "hwp1_read_deg": 136.67996651785714,
+      "hwp1_dev_deg": 0.019966517857142208,
+      "qwp0_read_deg": 119.27008928571429,
+      "qwp0_dev_deg": 8.928571429578369e-05,
+      "hwp0_read_deg": 103.18108258928571,
+      "hwp0_dev_deg": -0.00891741071427532,
+      "hwp1_dev_after_deg": 0.0224776785714198,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.006406249999997726,
+      "t_start_s": 47.1
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 131948,
+      "singles_idler": 899130,
+      "coincidences": 21923,
+      "accidentals": 37.9642896768,
+      "hwp1_read_deg": 136.67996651785714,
+      "hwp1_dev_deg": 0.019966517857142208,
+      "qwp0_read_deg": 164.267578125,
+      "qwp0_dev_deg": -0.00242187499998181,
+      "hwp0_read_deg": 73.11495535714286,
+      "hwp0_dev_deg": -0.010044642857138797,
+      "hwp1_dev_after_deg": 0.0224776785714198,
+      "qwp0_dev_after_deg": -0.00242187499998181,
+      "hwp0_dev_after_deg": -0.010044642857138797,
+      "t_start_s": 59.55
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 144444,
+      "singles_idler": 939497,
+      "coincidences": 22565,
+      "accidentals": 43.42550549376,
+      "hwp1_read_deg": 136.67996651785714,
+      "hwp1_dev_deg": 0.019966517857142208,
+      "qwp0_read_deg": 74.27511160714286,
+      "qwp0_dev_deg": 0.005111607142850971,
+      "hwp0_read_deg": 110.73716517857143,
+      "hwp0_dev_deg": -0.01783482142855064,
+      "hwp1_dev_after_deg": 0.019966517857142208,
+      "qwp0_dev_after_deg": 0.007622767857128565,
+      "hwp0_dev_after_deg": -0.015323660714273046,
+      "t_start_s": 66.08
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.06973882417838881,
+      "sy": 0.042496764474996285,
+      "sz": 0.9003670464430441
+    },
+    "stokes_err": {
+      "sx": 0.007517068425171825,
+      "sy": 0.007620662352011792,
+      "sz": 0.001999116296903034
+    },
+    "purity": 0.9086651484545991,
+    "purity_err": 0.0019285304571512209,
+    "rho_real": [
+      [
+        0.9501835232215221,
+        0.034869412089194404
+      ],
+      [
+        0.034869412089194404,
+        0.04981647677847795
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        -0.021248382237498142
+      ],
+      [
+        0.021248382237498142,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.04796839244661268,
+      0.9520316075533873
+    ]
+  }
+}

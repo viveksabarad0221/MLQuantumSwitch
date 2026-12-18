@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 67.5,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 137721,
+      "singles_idler": 962993,
+      "coincidences": 21778,
+      "accidentals": 42.43979486496,
+      "hwp1_read_deg": 196.65652901785714,
+      "hwp1_dev_deg": -0.0034709821428577925,
+      "qwp0_read_deg": 119.26506696428571,
+      "qwp0_dev_deg": -0.004933035714287826,
+      "hwp0_read_deg": 58.19614955357143,
+      "hwp0_dev_deg": 0.006149553571447086,
+      "hwp1_dev_after_deg": -0.0009598214285801987,
+      "qwp0_dev_after_deg": -0.00242187499998181,
+      "hwp0_dev_after_deg": 0.00866071428572468,
+      "t_start_s": 300.02
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 154534,
+      "singles_idler": 961968,
+      "coincidences": 24837,
+      "accidentals": 47.57016413184,
+      "hwp1_read_deg": 196.65652901785714,
+      "hwp1_dev_deg": -0.0034709821428577925,
+      "qwp0_read_deg": 119.26506696428571,
+      "qwp0_dev_deg": -0.004933035714287826,
+      "hwp0_read_deg": 103.21623883928571,
+      "hwp0_dev_deg": 0.02623883928572468,
+      "hwp1_dev_after_deg": -0.0034709821428577925,
+      "qwp0_dev_after_deg": -0.004933035714287826,
+      "hwp0_dev_after_deg": 0.02121651785714107,
+      "t_start_s": 306.31
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 141170,
+      "singles_idler": 961474,
+      "coincidences": 20551,
+      "accidentals": 43.434011065600004,
+      "hwp1_read_deg": 196.65652901785714,
+      "hwp1_dev_deg": -0.0034709821428577925,
+      "qwp0_read_deg": 164.27260044642858,
+      "qwp0_dev_deg": 0.002600446428601799,
+      "hwp0_read_deg": 73.13755580357143,
+      "hwp0_dev_deg": 0.012555803571444812,
+      "hwp1_dev_after_deg": -0.005982142857135386,
+      "qwp0_dev_after_deg": 0.002600446428601799,
+      "hwp0_dev_after_deg": 0.010044642857138797,
+      "t_start_s": 318.77
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 147884,
+      "singles_idler": 962566,
+      "coincidences": 25280,
+      "accidentals": 45.55139531008,
+      "hwp1_read_deg": 196.65652901785714,
+      "hwp1_dev_deg": -0.0034709821428577925,
+      "qwp0_read_deg": 74.27008928571429,
+      "qwp0_dev_deg": 8.928571429578369e-05,
+      "hwp0_read_deg": 110.74720982142857,
+      "hwp0_dev_deg": -0.007790178571440265,
+      "hwp1_dev_after_deg": -0.0034709821428577925,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.007790178571440265,
+      "t_start_s": 325.28
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.11826665236511852,
+      "sy": -0.08462941113375523,
+      "sz": -0.06562265365225786
+    },
+    "stokes_err": {
+      "sx": 0.007363389741170282,
+      "sy": 0.008396960196640062,
+      "sz": 0.004608962370776411
+    },
+    "purity": 0.5127277354814311,
+    "purity_err": 0.0009647131285803538,
+    "rho_real": [
+      [
+        0.4671886731738711,
+        0.05913332618255926
+      ],
+      [
+        0.05913332618255926,
+        0.532811326826129
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        0.042314705566877615
+      ],
+      [
+        -0.042314705566877615,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.42022614625884286,
+      0.5797738537411572
+    ]
+  }
+}

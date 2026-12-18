@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 22.5,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 157973,
+      "singles_idler": 962105,
+      "coincidences": 25523,
+      "accidentals": 48.635716212800006,
+      "hwp1_read_deg": 151.67410714285714,
+      "hwp1_dev_deg": 0.014107142857142208,
+      "qwp0_read_deg": 119.27511160714286,
+      "qwp0_dev_deg": 0.005111607142850971,
+      "hwp0_read_deg": 58.18359375,
+      "hwp0_dev_deg": -0.006406249999997726,
+      "hwp1_dev_after_deg": 0.014107142857142208,
+      "qwp0_dev_after_deg": 0.005111607142850971,
+      "hwp0_dev_after_deg": -0.0013839285714425387,
+      "t_start_s": 105.5
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 132841,
+      "singles_idler": 961554,
+      "coincidences": 21130,
+      "accidentals": 40.87481437248,
+      "hwp1_read_deg": 151.67410714285714,
+      "hwp1_dev_deg": 0.014107142857142208,
+      "qwp0_read_deg": 119.27008928571429,
+      "qwp0_dev_deg": 8.928571429578369e-05,
+      "hwp0_read_deg": 103.17606026785714,
+      "hwp0_dev_deg": -0.01393973214285893,
+      "hwp1_dev_after_deg": 0.014107142857142208,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.01393973214285893,
+      "t_start_s": 111.82
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 151990,
+      "singles_idler": 963291,
+      "coincidences": 26327,
+      "accidentals": 46.8513917088,
+      "hwp1_read_deg": 151.67159598214286,
+      "hwp1_dev_deg": 0.011595982142864614,
+      "qwp0_read_deg": 164.27511160714286,
+      "qwp0_dev_deg": 0.005111607142879393,
+      "hwp0_read_deg": 73.14006696428571,
+      "hwp0_dev_deg": 0.015066964285722406,
+      "hwp1_dev_after_deg": 0.014107142857142208,
+      "qwp0_dev_after_deg": 0.005111607142879393,
+      "hwp0_dev_after_deg": 0.022600446428555188,
+      "t_start_s": 124.15
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 144106,
+      "singles_idler": 963787,
+      "coincidences": 21541,
+      "accidentals": 44.44399661504001,
+      "hwp1_read_deg": 151.67159598214286,
+      "hwp1_dev_deg": 0.011595982142864614,
+      "qwp0_read_deg": 74.27762276785714,
+      "qwp0_dev_deg": 0.007622767857128565,
+      "hwp0_read_deg": 110.75725446428571,
+      "hwp0_dev_deg": 0.0022544642857269537,
+      "hwp1_dev_after_deg": 0.014107142857142208,
+      "qwp0_dev_after_deg": 0.005111607142850971,
+      "hwp0_dev_after_deg": -0.0002566964285506401,
+      "t_start_s": 130.78
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": -0.1286305275116284,
+      "sy": 0.07654384498317364,
+      "sz": 0.09416329067798426
+    },
+    "stokes_err": {
+      "sx": 0.008741439234863238,
+      "sy": 0.007604912364816369,
+      "sz": 0.004610669195389465
+    },
+    "purity": 0.5156357490620173,
+    "purity_err": 0.001170634510458776,
+    "rho_real": [
+      [
+        0.5470816453389922,
+        -0.0643152637558142
+      ],
+      [
+        -0.0643152637558142,
+        0.4529183546610079
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        -0.03827192249158682
+      ],
+      [
+        0.03827192249158682,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.41158125464015793,
+      0.5884187453598423
+    ]
+  }
+}

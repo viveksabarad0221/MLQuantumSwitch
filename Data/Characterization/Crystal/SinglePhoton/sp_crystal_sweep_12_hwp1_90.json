@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 90.0,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 295192,
+      "singles_idler": 962676,
+      "coincidences": 47049,
+      "accidentals": 90.93576121344,
+      "hwp1_read_deg": 219.14899553571428,
+      "hwp1_dev_deg": -0.011004464285718996,
+      "qwp0_read_deg": 119.27762276785714,
+      "qwp0_dev_deg": 0.007622767857128565,
+      "hwp0_read_deg": 58.18861607142857,
+      "hwp0_dev_deg": -0.0013839285714425387,
+      "hwp1_dev_after_deg": -0.00849330357141298,
+      "qwp0_dev_after_deg": 0.007622767857128565,
+      "hwp0_dev_after_deg": -0.0013839285714425387,
+      "t_start_s": 396.99
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 3385,
+      "singles_idler": 962969,
+      "coincidences": 235,
+      "accidentals": 1.0430880208000002,
+      "hwp1_read_deg": 219.14899553571428,
+      "hwp1_dev_deg": -0.011004464285718996,
+      "qwp0_read_deg": 119.27260044642857,
+      "qwp0_dev_deg": 0.0026004464285733775,
+      "hwp0_read_deg": 103.16852678571429,
+      "hwp0_dev_deg": -0.021473214285720132,
+      "hwp1_dev_after_deg": -0.01351562499999659,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.01896205357144254,
+      "t_start_s": 403.34
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 139092,
+      "singles_idler": 966478,
+      "coincidences": 22156,
+      "accidentals": 43.01739455232,
+      "hwp1_read_deg": 219.15150669642858,
+      "hwp1_dev_deg": -0.00849330357141298,
+      "qwp0_read_deg": 164.27260044642858,
+      "qwp0_dev_deg": 0.002600446428601799,
+      "hwp0_read_deg": 73.11746651785714,
+      "hwp0_dev_deg": -0.007533482142861203,
+      "hwp1_dev_after_deg": -0.00849330357141298,
+      "qwp0_dev_after_deg": 0.002600446428601799,
+      "hwp0_dev_after_deg": -0.007533482142861203,
+      "t_start_s": 415.92
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 148911,
+      "singles_idler": 962751,
+      "coincidences": 23737,
+      "accidentals": 45.87654853152,
+      "hwp1_read_deg": 219.15150669642858,
+      "hwp1_dev_deg": -0.00849330357141298,
+      "qwp0_read_deg": 74.26004464285714,
+      "qwp0_dev_deg": -0.009955357142871435,
+      "hwp0_read_deg": 110.71707589285714,
+      "hwp0_dev_deg": -0.037924107142856656,
+      "hwp1_dev_after_deg": -0.00849330357141298,
+      "qwp0_dev_after_deg": -0.007444196428565419,
+      "hwp0_dev_after_deg": -0.04043526785713425,
+      "t_start_s": 422.41
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.06285424244987733,
+      "sy": -0.004018272565772777,
+      "sz": 0.9900600626004569
+    },
+    "stokes_err": {
+      "sx": 0.007457491283624106,
+      "sy": 0.00811314211748584,
+      "sz": 0.0006335937516042207
+    },
+    "purity": 0.9920928649323907,
+    "purity_err": 0.0007655019164660762,
+    "rho_real": [
+      [
+        0.9950300313002285,
+        0.03142712122493867
+      ],
+      [
+        0.03142712122493867,
+        0.004969968699771565
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        0.0020091362828863887
+      ],
+      [
+        -0.0020091362828863887,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.003969323059354176,
+      0.9960306769406458
+    ]
+  }
+}

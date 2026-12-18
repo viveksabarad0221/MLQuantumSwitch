@@ -1,0 +1,152 @@
+{
+  "name": "sp_crystal_sweep",
+  "hwp1_angle_deg": 52.5,
+  "calibration_deg": {
+    "hwp1": 129.16,
+    "qwp0": 119.27,
+    "hwp0": 58.19
+  },
+  "mirror_phase_deg": 210.26,
+  "tagger": {
+    "address": "131.130.102.199:41101",
+    "ch_signal": 8,
+    "ch_idler": 14,
+    "trigger_level_V": 0.05,
+    "delay_signal_ps": 0.0,
+    "delay_idler_ps": 84300.0,
+    "window_ps": 800.0,
+    "exposure_s": 5.0
+  },
+  "session_hwp1_angles_deg": [
+    0.0,
+    7.5,
+    15.0,
+    22.5,
+    30.0,
+    37.5,
+    45.0,
+    52.5,
+    60.0,
+    67.5,
+    75.0,
+    82.5,
+    90.0
+  ],
+  "accidentals_subtracted": false,
+  "measurements": [
+    {
+      "basis": "H",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 0.0,
+      "singles_signal": 16901,
+      "singles_idler": 960762,
+      "coincidences": 2423,
+      "accidentals": 5.19610833984,
+      "hwp1_read_deg": 181.65234375,
+      "hwp1_dev_deg": -0.007656249999996589,
+      "qwp0_read_deg": 119.25753348214286,
+      "qwp0_dev_deg": -0.012466517857149029,
+      "hwp0_read_deg": 58.176060267857146,
+      "hwp0_dev_deg": -0.01393973214285893,
+      "hwp1_dev_after_deg": -0.007656249999996589,
+      "qwp0_dev_after_deg": -0.014977678571426623,
+      "hwp0_dev_after_deg": -0.011428571428552914,
+      "t_start_s": 235.22
+    },
+    {
+      "basis": "V",
+      "qwp0_deg": 0.0,
+      "hwp0_deg": 45.0,
+      "singles_signal": 270036,
+      "singles_idler": 959892,
+      "coincidences": 43461,
+      "accidentals": 82.94572675584,
+      "hwp1_read_deg": 181.65234375,
+      "hwp1_dev_deg": -0.007656249999996589,
+      "qwp0_read_deg": 119.267578125,
+      "qwp0_dev_deg": -0.00242187499998181,
+      "hwp0_read_deg": 103.18359375,
+      "hwp0_dev_deg": -0.006406249999997726,
+      "hwp1_dev_after_deg": -0.007656249999996589,
+      "qwp0_dev_after_deg": 8.928571429578369e-05,
+      "hwp0_dev_after_deg": -0.0038950892857201325,
+      "t_start_s": 241.53
+    },
+    {
+      "basis": "A",
+      "qwp0_deg": 45.0,
+      "hwp0_deg": 14.935,
+      "singles_signal": 147629,
+      "singles_idler": 942087,
+      "coincidences": 22326,
+      "accidentals": 44.505395751360005,
+      "hwp1_read_deg": 181.65234375,
+      "hwp1_dev_deg": -0.007656249999996589,
+      "qwp0_read_deg": 164.26506696428572,
+      "qwp0_dev_deg": -0.004933035714259404,
+      "hwp0_read_deg": 73.12248883928571,
+      "hwp0_dev_deg": -0.002511160714277594,
+      "hwp1_dev_after_deg": -0.007656249999996589,
+      "qwp0_dev_after_deg": -0.00242187499998181,
+      "hwp0_dev_after_deg": -0.002511160714277594,
+      "t_start_s": 253.92
+    },
+    {
+      "basis": "R",
+      "qwp0_deg": -45.0,
+      "hwp0_deg": 52.565,
+      "singles_signal": 140539,
+      "singles_idler": 943357,
+      "coincidences": 22847,
+      "accidentals": 42.42510381536,
+      "hwp1_read_deg": 181.65234375,
+      "hwp1_dev_deg": -0.007656249999996589,
+      "qwp0_read_deg": 74.26506696428571,
+      "qwp0_dev_deg": -0.004933035714287826,
+      "hwp0_read_deg": 110.77985491071429,
+      "hwp0_dev_deg": 0.02485491071428214,
+      "hwp1_dev_after_deg": -0.007656249999996589,
+      "qwp0_dev_after_deg": -0.004933035714287826,
+      "hwp0_dev_after_deg": 0.02485491071428214,
+      "t_start_s": 260.44
+    }
+  ],
+  "corrected": {
+    "stokes": {
+      "sx": 0.026850318193705865,
+      "sy": 0.004140876994159184,
+      "sz": -0.8943858425594978
+    },
+    "stokes_err": {
+      "sx": 0.008112474869725952,
+      "sy": 0.008127006027377431,
+      "sz": 0.002109430500090534
+    },
+    "purity": 0.9003320609101234,
+    "purity_err": 0.001896457319793477,
+    "rho_real": [
+      [
+        0.05280707872025109,
+        0.013425159096852933
+      ],
+      [
+        0.013425159096852933,
+        0.947192921279749
+      ]
+    ],
+    "rho_imag": [
+      [
+        0.0,
+        -0.002070438497079592
+      ],
+      [
+        0.002070438497079592,
+        0.0
+      ]
+    ],
+    "rho_eigvals": [
+      0.05260081531694573,
+      0.9473991846830543
+    ]
+  }
+}
