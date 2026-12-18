@@ -72,6 +72,11 @@ A joint fit to the first laser tomographies with it then moved QWP0 to
 119.27 and HWP0 to 58.19. Every change of the zeros and the mirror phase
 is recorded in CALIBRATION_LOG.md next to this file.
 
+Update 2026-12-03: HWP1's home offset (set in Thorlabs ELLO) had been
+changed; after resetting it to 3.214 deg the HWP1 zero is 129.16 deg.
+The zeros are only valid for the motors' current ELLO home offsets
+(all three at 3.214 deg), so don't change those without re-zeroing.
+
 --raw also measures the uncorrected A/R
 settings (RAW_BASES) and reports the as-measured state after the mirror.
 
@@ -129,7 +134,7 @@ MIRROR_PHASE_DEG = 210.26 #212.05 (fitted from test6), 209.47 (Claude's suggesti
 
 # Waveplate fast-axis zeros [deg], added to every commanded angle. Shared
 # with tomography_single_photon.py, so refits only need changing here.
-CAL_HWP1_DEG = 132.42  # single-photon sweep fits sp_sweep1/2/3 (2026-11-12): 132.62 / 132.50 / 132.39 +/- 0.25 (not used)
+CAL_HWP1_DEG = 129.16  # 2026-12-03: HWP1's ELLO home offset was found at ~10 deg and reset to 3.214 deg (it was probably 0 when 132.42 was valid), shifting the motor reference; joint fit to laser test2 gives 129.16 +/- 0.05, verified with test3. See CALIBRATION_LOG.md. Before: 132.42; single-photon sweep fits sp_sweep1/2/3 (2026-11-12): 132.62 / 132.50 / 132.39 +/- 0.25 (not used)
 CAL_QWP0_DEG = 119.27  # 2026-11-13: joint fit to laser test0-hwp1-0..90 (119.27 +/- 0.28; goes with CAL_HWP0_DEG 58.19). See CALIBRATION_LOG.md. Before: 118.27 from the NEW QWP0 MOTOR (ELL14 s/n 11400796, installed 2026-11-13): fast axis 118.27 +/- 0.02 from laser+PM100D crossed/parallel scan over 4 start-ups (repeats to 0.03 deg; retardance 90.3 deg). Values below are for the OLD motor (its axis shifted 4-7 deg between start-ups) and no longer apply: 39.40 (last used), 37.8 (from polarimeter), 38.93 (from characterization plot), 39.40 (Claude's suggestion: fit to test0-hwp1-0/22.5/45, polarimeter zero was 1.55 deg off), single-photon sweep fits sp_sweep1/2/3 (2026-11-12): 37.83 / 36.38 / 44.29 +/- 0.6 (not used; sp_sweep3 jumped)
 CAL_HWP0_DEG = 58.19  # 2026-11-13: joint fit to laser test0-hwp1-0..90 with the new QWP0 motor (58.19 +/- 0.26). See CALIBRATION_LOG.md. Before: 57.24, 57.35 (from polarimeter), 57.77 (from characterization plot), 57.24 (Claude's suggestion: same fit, goes with MIRROR_PHASE_DEG = 209.47), single-photon sweep fits sp_sweep1/2/3 (2026-11-12): 57.95 / 58.03 / 58.49 +/- 0.4 (not used)
 
@@ -242,6 +247,7 @@ def parse_args():
 # zeroes = {hwp1: 132.42, qwp0: 39.40, hwp0: 57.24}  # Claude's suggestion (fit to test0-hwp1-0/22.5/45)
 # zeroes = {hwp1: 132.42, qwp0: 118.27, hwp0: 57.24}  # new QWP0 motor (2026-11-13); old data in Data/Tomography/old_QWP0
 # zeroes = {hwp1: 132.42, qwp0: 119.27, hwp0: 58.19}  # joint fit to laser test0 with the new motor (2026-11-13). Full history: CALIBRATION_LOG.md
+# zeroes = {hwp1: 129.16, qwp0: 119.27, hwp0: 58.19}  # HWP1 refit after its ELLO home offset was reset to 3.214 deg (2026-12-03)
 def move_and_settle(dev, addr, angle, settle):
     angle = angle % 360
     try:

@@ -18,13 +18,15 @@ Add an entry every time one of them changes. Include the date, old → new value
 - A Jones fit gives offsets d such that the model angle = commanded − true zero. So **true zero = zero used − d**.
 - The mirror is modelled as M = diag(1, e^{iφ}), with φ the mirror phase.
 
-## Current values (since 2026-11-13)
+## Current values (since 2026-12-03)
 
 | HWP1 | QWP0 | HWP0 | mirror phase |
 |---|---|---|---|
-| 132.42 | **119.27** | **58.19** | 210.26 |
+| **129.16** | 119.27 | 58.19 | 210.26 |
 
 QWP0 has been the new motor since 2026-11-13: ELL14 s/n 11400796, bus address 1.
+
+These zeros are only valid with the motors' ELLO home offsets at **3.214 deg (1280 pulses) on all three motors**, as of 2026-12-03. Changing a home offset in ELLO moves that motor's reference, so it needs re-zeroing.
 
 ## History
 
@@ -116,3 +118,17 @@ Entries 1-4 predate this log. They are reconstructed from the `calibration_deg` 
   - Bloch-angle errors 0.25 / 0.92 / 1.04 / 1.03 / 1.03 deg (mean 0.85, was 2.29 with entry 9); fidelity ≈ 0.999.
   - The H inputs' Sx went from −0.031 / −0.045 to +0.004 / −0.018. The A input's |S| of 1.006 (normalisation) remains.
 - Used by: test1 (laser) and the following single-photon runs.
+
+### 11. 2026-12-03: HWP1 home offset reset in ELLO
+- HWP1 132.42 → **129.16 ± 0.05**. QWP0, HWP0 and the mirror unchanged (119.27, 58.19, 210.26).
+- Reason: after the crystal was placed, the laser showed about 12% light in the wrong PBS port.
+  - HWP1's home offset in ELLO was found at about 10 deg (3996 pulses); the other two motors were at 3.214 deg.
+  - The user reset it to 3.214 deg (1280 pulses). On 2026-11-13 it was probably 0, so the motor reference moved.
+  - The bus addresses had also been rotated in the meantime (QWP0 = 0, HWP0 = 1, HWP1 = 2). The user set them back to HWP1 = 0, QWP0 = 1, HWP0 = 2.
+- Source: laser `Data/Tomography/test2-hwp1-0..90`, taken with the old zero.
+  - Every input was rotated by 12.7-13.6 deg in the Sx-Sz plane, with Sy ≈ 0.
+  - Joint fit: d_HWP1 = +3.26 ± 0.13 deg → zero 129.16. QWP0 (119.32 ± 0.27) and HWP0 (58.31 ± 0.22) are consistent with the current values; mirror 209.0 ± 0.8.
+  - The HWP1-only model fits far better than the analyser-only one (χ² 88 vs 1930).
+- Verified with laser `test3-hwp1-0..90` at 129.16:
+  - Bloch-angle errors 0.80 / 1.10 / 0.64 / 0.22 / 0.59 deg (mean 0.67).
+- Used by: test3 and the following runs (crystal measurements).

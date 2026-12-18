@@ -19,3 +19,14 @@ zeroes = {hwp1: 132.42, qwp0: 119.27, hwp0: 58.19}  # qwp0/hwp0 from a joint fit
 mirror phase = 210.26 deg
 RAW_BASES as above
 Bloch-angle errors vs target: 0.25 / 0.92 / 1.04 / 1.03 / 1.03 deg (mean 0.85)
+
+test2 (laser + PM100D, 2026-12-03):
+
+zeroes = {hwp1: 132.42, qwp0: 119.27, hwp0: 58.19}, mirror phase = 210.26 deg
+Taken after HWP1's ELLO home offset was reset from ~10 to 3.214 deg (and the bus addresses restored).
+All states rotated by 12.7-13.6 deg -> HWP1 zero off by 3.26 deg (fit: new zero 129.16)
+
+test3 (laser + PM100D, 2026-12-03):
+
+zeroes = {hwp1: 129.16, qwp0: 119.27, hwp0: 58.19}, mirror phase = 210.26 deg
+Bloch-angle errors vs target: 0.80 / 1.10 / 0.64 / 0.22 / 0.59 deg (mean 0.67)

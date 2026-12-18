@@ -32,6 +32,7 @@ signal-idler correlation peak and set the input delay so it sits at 0.
 """
 
 import argparse
+import builtins
 import csv
 import json
 import os
@@ -86,6 +87,9 @@ def parse_args():
     parser.add_argument('--raw', action='store_true', help='Also measure the uncorrected A/R settings (state after the mirror)')
     parser.add_argument('--n-boot', type=int, default=2000, help='Poisson resamples for error bars')
     parser.add_argument('--no-plot', action='store_true', help='Skip the Bloch-sphere plot')
+    parser.add_argument('-v', '--verbose', action='store_true',
+                        help='Detailed console output (per-setting counts and read-backs, full rho per run). '
+                             'Default: one line per setting + warnings + summary; everything is saved to CSV/JSON either way')
     return parser.parse_args()
 
 
@@ -168,9 +172,10 @@ def measure_counts(tagger, ch_s, ch_i, window_ps, exposure_s):
 
 def read_angle(dev, addr):
     """Actual angle [deg, 0-360) reported by the motor's encoder, or None on a bad reply."""
-    ret = dev.pos(addr)
-    if dev.ispos(ret) and ret[0] == addr:
-        return dev.pos2deg(addr, ret) % 360
+    for _ in range(2):  # the first query after a move sometimes gets an empty reply; retry once
+        ret = dev.pos(addr)
+        if dev.ispos(ret) and ret[0] == addr:
+            return dev.pos2deg(addr, ret) % 360
     print(f'  WARNING: position query of addr {addr} got unexpected reply {ret!r}')
     return None
 
@@ -216,29 +221,41 @@ CSV_FIELDS = (['basis', 'qwp0_deg', 'hwp0_deg', 'singles_signal', 'singles_idler
               + [f'{p}_dev_after_deg' for p in PLATES] + ['t_start_s'])
 
 
-def measure_tomography(args, dev, tagger, bases, hwp1_angle, csv_path, t0):
-    """Count every analysis setting for one (already set) HWP1 angle; rows are also written to csv_path."""
+def eta_text(progress, args):
+    """'elapsed m:ss | ETA m:ss (~HH:MM)' for this session. progress = {'done', 'total', 't0'}."""
+    done, total = progress['done'], progress['total']
+    elapsed = time.time() - progress['t0']
+    per = elapsed / done if done else args.exposure + 2.2  # ~2 s of moves + read-back per setting
+    left = per * (total - done)
+    fmt = lambda s: f'{int(s // 60)}:{int(s % 60):02d}'
+    return f'elapsed {fmt(elapsed)} | ETA {fmt(left)} (~{time.strftime("%H:%M", time.localtime(time.time() + left))})'
+
+
+def measure_tomography(args, dev, tagger, bases, hwp1_angle, csv_path, t0, progress=None):
+    """Count every analysis setting for one (already set) HWP1 angle; rows are also written to csv_path.
+    progress (optional): {'done', 'total', 't0'}, updated and printed with an ETA after each setting."""
     ch_s, ch_i = args.ch_signal, args.ch_idler
+    vprint = print if args.verbose else (lambda *a, **k: None)
     rows = []
     with open(csv_path, 'w', newline='') as f:  # written row by row, so a crash keeps what was measured
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         w.writeheader()
         for label, q, h in bases:
-            print(f'Basis {label}: QWP0 -> {q} deg, HWP0 -> {h} deg')
+            vprint(f'Basis {label}: QWP0 -> {q} deg, HWP0 -> {h} deg')
             move_and_settle(dev, args.addr_qwp0, q + args.cal_qwp0, args.settle)
             move_and_settle(dev, args.addr_hwp0, h + args.cal_hwp0, args.settle)
             targets = {'hwp1': (args.addr_hwp1, hwp1_angle + args.cal_hwp1),
                        'qwp0': (args.addr_qwp0, q + args.cal_qwp0),
                        'hwp0': (args.addr_hwp0, h + args.cal_hwp0)}
             pos = read_back(dev, targets, args.pos_tol, 'after move')
-            print('  read-back dev [deg]: ' + '  '.join(f'{p}={pos[p + "_dev_deg"]:+.3f}' for p in PLATES
+            vprint('  read-back dev [deg]: ' + '  '.join(f'{p}={pos[p + "_dev_deg"]:+.3f}' for p in PLATES
                                                      if pos[p + '_dev_deg'] is not None))
             t_start = time.time() - t0
             s, i, c = measure_counts(tagger, ch_s, ch_i, args.window, args.exposure)
             after = read_back(dev, targets, args.pos_tol, 'after exposure')  # catches drift / bumps during counting
             acc = 2 * args.window / PS * s * i / args.exposure
-            print(f'  singles s={s} ({s / args.exposure:.0f}/s)  i={i} ({i / args.exposure:.0f}/s)   '
-                  f'coincidences={c} ({c / args.exposure:.0f}/s)   accidentals~{acc:.1f}')
+            vprint(f'  singles s={s} ({s / args.exposure:.0f}/s)  i={i} ({i / args.exposure:.0f}/s)   '
+                   f'coincidences={c} ({c / args.exposure:.0f}/s)   accidentals~{acc:.1f}')
             row = {'basis': label, 'qwp0_deg': q, 'hwp0_deg': h, 'singles_signal': s,
                    'singles_idler': i, 'coincidences': c, 'accidentals': acc, **pos,
                    **{f'{p}_dev_after_deg': after[f'{p}_dev_deg'] for p in PLATES},
@@ -246,12 +263,20 @@ def measure_tomography(args, dev, tagger, bases, hwp1_angle, csv_path, t0):
             rows.append(row)
             w.writerow(row)
             f.flush()
+            if progress is not None:
+                progress['done'] += 1
+                n = len(str(progress['total']))
+                print(f"[{progress['done']:>{n}}/{progress['total']}] HWP1 {hwp1_angle:<5g} {label:<5} "
+                      f"coinc {c / args.exposure:6.0f}/s   {eta_text(progress, args)}", flush=True)
+            else:
+                print(f'HWP1 {hwp1_angle:<5g} {label:<5} coinc {c / args.exposure:6.0f}/s', flush=True)
     return rows
 
 
 def analyse_and_save(args, name, base, hwp1_angle, rows, delay_idler, rng):
     """Reconstruct the state(s) from rows, print, write base.json; returns {key: (res, err)}."""
     n = {r['basis']: r['coincidences'] - (r['accidentals'] if args.subtract_accidentals else 0) for r in rows}
+    print = builtins.print if args.verbose else (lambda *a, **k: None)  # full block only with -v
     results = {}
     for key, title, a_key, r_key in (('corrected', 'Mirror-corrected (state before the mirror)', 'A', 'R'),
                                      ('raw', 'Raw (state after the mirror, no correction)', 'A_raw', 'R_raw')):
@@ -307,12 +332,17 @@ def main():
     bases = build_bases(args.mirror_phase)
     if args.raw:
         bases += [(label + '_raw', q, h) for label, q, h in RAW_BASES if label in ('A', 'R')]
-    print(f'Mirror phase {args.mirror_phase} deg; analysis settings: {bases}')
+    vprint = print if args.verbose else (lambda *a, **k: None)
+    vprint(f'Mirror phase {args.mirror_phase} deg; analysis settings: {bases}')
+    if not args.verbose:
+        print(f'{name}: HWP1 {" ".join(f"{a:g}" for a in angles)} | {args.exposure:g} s per setting | '
+              f'zeros HWP1/QWP0/HWP0 {args.cal_hwp1}/{args.cal_qwp0}/{args.cal_hwp0}, mirror {args.mirror_phase}')
+        print('Connecting to tagger and starting motors (home + frequency search, ~25 s) ...', flush=True)
 
-    print(f'Connecting to Time Tagger at {args.tagger_address} ...')
+    vprint(f'Connecting to Time Tagger at {args.tagger_address} ...')
     tagger = TimeTagger.createTimeTaggerNetwork(args.tagger_address)
     try:
-        print(f'Connected! Available channels: {sorted(ch for ch in tagger.getChannelList() if ch >= 0)}')
+        vprint(f'Connected! Available channels: {sorted(ch for ch in tagger.getChannelList() if ch >= 0)}')
         ch_s, ch_i = args.ch_signal, args.ch_idler
         for ch, delay in ((ch_s, args.delay_signal), (ch_i, args.delay_idler)):
             tagger.setTriggerLevel(channel=ch, voltage=args.trigger_level)
@@ -320,25 +350,33 @@ def main():
         delay_idler = args.delay_idler
         if args.find_delay:
             delay_idler = find_and_set_delay(tagger, ch_s, ch_i, args.delay_idler)
-        print(f'Delays: signal {args.delay_signal:.0f} ps, idler {delay_idler:.0f} ps')
+        vprint(f'Delays: signal {args.delay_signal:.0f} ps, idler {delay_idler:.0f} ps')
 
         addrs = [args.addr_hwp1, args.addr_qwp0, args.addr_hwp0]
-        print(f'Connecting to elliptec bus on {args.motor_device}, addresses {addrs} ...')
+        vprint(f'Connecting to elliptec bus on {args.motor_device}, addresses {addrs} ...')
         dev = elliptec.Elliptec(dev=args.motor_device, addrs=addrs, home=True, freq=True)
         dev.ser.timeout = args.move_timeout
 
         runs = []  # (hwp1 angle, output base, rows)
         t0 = time.time()
-        for angle, base in zip(angles, run_bases):
-            print(f'\n=== Setting HWP1 to {angle} deg (+ {args.cal_hwp1} deg calibration) ===')
+        progress = {'done': 0, 'total': len(angles) * len(bases), 't0': t0}
+        print(f'Ready. {progress["total"]} settings, {eta_text(progress, args)}', flush=True)
+        for k, (angle, base) in enumerate(zip(angles, run_bases)):
+            vprint(f'\n=== HWP1 setting {k + 1}/{len(angles)}: {angle} deg (+ {args.cal_hwp1} deg calibration) ===')
             move_and_settle(dev, args.addr_hwp1, angle + args.cal_hwp1, args.settle)
-            runs.append((angle, base, measure_tomography(args, dev, tagger, bases, angle, base + '.csv', t0)))
+            runs.append((angle, base, measure_tomography(args, dev, tagger, bases, angle, base + '.csv', t0, progress)))
     finally:
         TimeTagger.freeTimeTagger(tagger)
 
     rng = numpy.random.default_rng()
     all_results = [(angle, base, analyse_and_save(args, name, base, angle, rows, delay_idler, rng))
                    for angle, base, rows in runs]
+    if not args.verbose:
+        print(f'Saved {len(runs)} run(s) to {SP_DATA_DIR}\\{name}*.csv/.json')
+        if len(runs) == 1:
+            res, err = all_results[0][2]['corrected']
+            print(f'HWP1 {angles[0]:g}: Sx {res["sx"]:+.3f}+/-{err[0]:.3f}  Sy {res["sy"]:+.3f}+/-{err[1]:.3f}  '
+                  f'Sz {res["sz"]:+.3f}+/-{err[2]:.3f}  purity {res["purity"]:.3f}')
 
     if len(runs) > 1:
         # linear-polarisation angle on the sphere: psi = atan2(sx, sz)/2 (sx>0 = D); an ideal HWP1 at a gives |psi| = 2a
