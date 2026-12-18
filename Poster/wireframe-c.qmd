@@ -10,10 +10,10 @@ poster-authors:
     aff: "1,2"
   - name: "Iris Agresti"
     aff: "1"
-  - name: "Lee Rozema"
-    aff: "1"
   - name: "Philip Walther"
     aff: "1,3"
+  - name: "Lee Rozema"
+    aff: "1"
 poster-affiliations:
   - "University of Vienna, Faculty of Physics, Vienna Center for Quantum Science and Technology (VCQ), Boltzmanngasse 5, 1090 Vienna, Austria"
   - "University of Vienna, Faculty of Physics, Vienna Doctoral School in Physics (VDSP), Boltzmanngasse 5, 1090 Vienna, Austria"

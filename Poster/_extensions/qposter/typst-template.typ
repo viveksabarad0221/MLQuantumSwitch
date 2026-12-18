@@ -51,7 +51,7 @@
   let num = if numbered { context section-counter.display() } else { none }
   let has-title = title != none and title != []
 
-  block(width: 100%, breakable: false, above: 0pt, below: 2.2cm)[
+  block(width: 100%, breakable: false, above: 0pt, below: 1.4cm)[
     #if has-title {
       if t.head-font == t.body-font {
         // paper: small-caps heading with a hairline underneath
@@ -65,10 +65,10 @@
         })
       } else {
         // swiss: heavy rule above, bold grotesque heading
-        block(below: 1cm, {
-          line(length: 100%, stroke: 7pt + t.rule)
-          v(0.35cm)
-          text(font: t.head-font, size: 46pt, weight: "bold", fill: t.ink, tracking: -0.5pt, {
+        block(below: 0.6cm, {
+          line(length: 100%, stroke: 4pt + t.rule)
+          v(0.2cm)
+          text(font: t.head-font, size: 36pt, weight: "bold", fill: t.ink, tracking: -0.5pt, {
             if num != none { text(fill: t.accent, num); h(0.45em) }
             title
           })
@@ -197,8 +197,8 @@
 #let connector(label) = context {
   let t = theme-state.get()
   stack(dir: ttb, spacing: 0.25cm,
-    if label != "" { text(font: t.head-font, size: 40pt, weight: "bold", fill: t.accent, label) },
-    text(size: 64pt, fill: t.ink, sym.arrow.l.r.long),
+    if label != "" { text(font: t.head-font, size: 32pt, weight: "bold", fill: t.accent, label) },
+    text(size: 48pt, fill: t.ink, sym.arrow.l.r.long),
   )
 }
 
@@ -206,13 +206,13 @@
   let t = theme-state.get()
   let head(body) = text(font: t.head-font, size: 28pt, weight: "bold", tracking: 3pt, fill: t.muted, upper(body))
   let rows = pairs.pos().map(((l, lab, r)) => (
-    grid.cell(inset: (y: 0.5cm, right: 0.6cm), align: left + horizon, l),
-    grid.cell(inset: (y: 0.3cm), align: center + horizon, connector(lab)),
-    grid.cell(inset: (y: 0.5cm, left: 0.6cm), align: left + horizon, r),
+    grid.cell(inset: (y: 0.3cm, right: 0.6cm), align: left + horizon, l),
+    grid.cell(inset: (y: 0.1cm), align: center + horizon, connector(lab)),
+    grid.cell(inset: (y: 0.3cm, left: 0.6cm), align: left + horizon, r),
     grid.hline(stroke: 0.75pt + t.muted.lighten(50%)),
   )).flatten()
-  block(width: 100%, above: 1.1cm, below: 0.4cm, grid(
-    columns: (1fr, 6cm, 1fr),
+  block(width: 100%, above: 1.1cm, below: 0.2cm, grid(
+    columns: (1fr, 4cm, 1fr),
     grid.cell(inset: (bottom: 0.5cm), head(left-title)),
     [],
     grid.cell(inset: (bottom: 0.5cm, left: 0.6cm), head(right-title)),
@@ -257,7 +257,7 @@
 
 #let affil-lines(affiliations) = affiliations.enumerate(start: 1).map(((i, a)) => [#super(str(i))#a]).join(linebreak())
 
-#let poster-header(t, title, subtitle, event, authors, affiliations, logo) = {
+#let poster-header(t, title, subtitle, event, authors, affiliations, logo, header-logos: ()) = {
   set par(justify: false)
   set text(hyphenate: false)
   if t.head-font == t.body-font {
@@ -290,17 +290,20 @@
   } else {
     // swiss: event + logo on top row, full-width grotesque title below, heavy rule
     block(width: 100%, height: 1.2cm, fill: t.ink, below: 0pt)
-    pad(x: 3cm, top: 2cm, bottom: 0cm, {
+    pad(x: 3cm, top: 1.2cm, bottom: 0cm, {
       grid(
         columns: (1fr, auto), align: (left + horizon, right + horizon),
         if event != none {
           text(font: t.head-font, size: 28pt, weight: "bold", fill: t.accent, upper(event))
         },
-        if logo != none { image(logo, width: 17cm) },
+        // extra institutional logos (header-logos) to the left of the main logo
+        stack(dir: ltr, spacing: 2.2cm,
+          ..header-logos.map(l => box(height: 4cm, align(horizon, image(l, height: 3.2cm)))),
+          if logo != none { box(height: 4cm, align(horizon, image(logo, width: 13cm))) }),
       )
-      v(1.2cm)
+      v(0.5cm)
       block(width: 100%, text(font: t.head-font, size: 102pt, weight: "bold", fill: t.ink, tracking: -2pt)[
-        #set par(leading: 0.2em, justify: false)
+        #set par(leading: 0.38em, justify: false)
         #title
       ])
       if subtitle != none { v(0.3cm); text(font: t.head-font, size: 48pt, subtitle) }
@@ -311,8 +314,6 @@
         #set par(leading: 0.45em, justify: false)
         #affil-lines(affiliations)
       ]
-      v(1.4cm)
-      line(length: 100%, stroke: 1.5pt + t.rule)
     })
   }
 }
@@ -333,7 +334,7 @@
 // --------------------------------------------------------------------------
 #let poster(
   title: none, subtitle: none, event: none,
-  authors: (), affiliations: (), logo: none,
+  authors: (), affiliations: (), logo: none, header-logos: (),
   footer-logos: (), funding: none, contact: none,
   theme: "paper", fontsize: none,
   doc,
@@ -380,8 +381,8 @@
 
   grid(
     rows: (auto, 1fr, auto),
-    poster-header(t, title, subtitle, event, authors, affiliations, logo),
-    pad(x: 3cm, top: 2cm, bottom: 1cm, doc),
+    poster-header(t, title, subtitle, event, authors, affiliations, logo, header-logos: header-logos),
+    pad(x: 3cm, top: 1.6cm, bottom: 1cm, doc),
     poster-footer(t, footer-logos, funding, contact),
   )
 }

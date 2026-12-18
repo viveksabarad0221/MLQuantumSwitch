@@ -7,3 +7,5 @@ MeasuringIncompatibility&ClusteringQuantumObservables(PhysRevLett.130.170201-3).
 
 __pycache__/
 *.pyc
+
+/.luarc.json

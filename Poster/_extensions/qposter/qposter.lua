@@ -75,9 +75,16 @@ function Div(el)
         for _, b in ipairs(p.content) do
           if b.t == "Div" and b.classes:includes("col") then table.insert(cols, b) end
         end
-        table.insert(out, raw("(["))
+        -- a .col with icon="name" becomes iconcell("name")[...] (defined by the poster);
+        -- on the left track the text comes first, so it lines up with the other rows
+        local function open(col, text_first)
+          local icon = col and col.attributes.icon
+          if not icon then return "[" end
+          return "iconcell(" .. str(icon) .. (text_first and ", text-first: true" or "") .. ")["
+        end
+        table.insert(out, raw("(" .. open(cols[1], true)))
         for _, x in ipairs(cols[1] and cols[1].content or {}) do table.insert(out, x) end
-        table.insert(out, raw("], " .. str(p.attributes.label) .. ", ["))
+        table.insert(out, raw("], " .. str(p.attributes.label) .. ", " .. open(cols[2])))
         for _, x in ipairs(cols[2] and cols[2].content or {}) do table.insert(out, x) end
         table.insert(out, raw("]),"))
       end

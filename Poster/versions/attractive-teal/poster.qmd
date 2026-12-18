@@ -1,0 +1,204 @@
+---
+title: "Certifying Incompatibility and Clustering Observables with a Photonic Quantum Switch"
+poster-authors:
+  - name: "Vivek Sabarad"
+    aff: "1,2,*"
+  - name: "Carla Richter"
+    aff: "1,2"
+  - name: "Martin Mauser"
+    aff: "1,2"
+  - name: "Iris Agresti"
+    aff: "1"
+  - name: "Philip Walther"
+    aff: "1,3"
+  - name: "Lee Rozema"
+    aff: "1"
+poster-affiliations:
+  - "University of Vienna, Faculty of Physics, Vienna Center for Quantum Science and Technology (VCQ), Boltzmanngasse 5, 1090 Vienna, Austria"
+  - "University of Vienna, Faculty of Physics, Vienna Doctoral School in Physics (VDSP), Boltzmanngasse 5, 1090 Vienna, Austria"
+  - "Institute for Quantum Optics and Quantum Information (IQOQI) Vienna, Austrian Academy of Sciences, Vienna, Austria"
+poster-theme: "swiss"
+poster-logo: "logos/univie-white.svg"
+footer-logos:
+  - path: "logos/vcq.png"
+    height: 3.2cm
+  - path: "logos/quanta.svg"
+    height: 2.6cm
+  - path: "logos/fwf.svg"
+    height: 1.9cm
+  - path: "logos/eu-funded.pdf"
+    height: 3.2cm
+poster-funding: "EPIQUE project, funded by the European Union and the Austrian Science Fund (FWF)."
+contact: "\\* vivek.sabarad\\@univie.ac.at"
+format:
+  qposter-typst:
+    font-paths: ["fonts"]
+    include-in-header:
+      - text: |
+          #import "figures/icons.typ": iconcell
+          #import "figures/idea.typ": idea
+          #import "figures/setup.typ": setup
+---
+
+<!-- =====================================================================
+     ROW 1 — the question and the idea
+     ===================================================================== -->
+::: {.card title="Incompatibility as a single interference signal"}
+:::: {.poster-grid widths="1fr, 1.1fr"}
+
+::: {.col}
+Two measurements are **compatible** if a single measurement reproduces the statistics of both.
+
+**Standard test:** cost grows exponentially with the number of qubits.
+
+:::: {.flow}
+::: {.col}
+Process tomography of both
+:::
+::: {.col}
+Semidefinite feasibility test
+:::
+::::
+
+**Quantum switch:** sample complexity independent of the number of qubits [1].
+
+:::: {.flow}
+::: {.col}
+Apply both in superposed orders
+:::
+::: {.col .hl}
+Projection probability $p_-$
+:::
+::::
+
+::: {.keybox}
+Not just *whether* $A$ and $B$ are incompatible, but **how far apart** they are. $\mathrm{MED}_\rho$ is a **distance** between measurements [1]:
+$$
+\mathrm{MED}_\rho(A,C) \le \mathrm{MED}_\rho(A,B) + \mathrm{MED}_\rho(B,C)
+$$
+:::
+:::
+
+::: {.col}
+```{=typst}
+#idea
+```
+:::
+
+::::
+:::
+
+<!-- =====================================================================
+     ROW 2 — theory <-> photonic realization
+     ===================================================================== -->
+::: {.card title="Photonic implementation"}
+
+The system is the polarization of a heralded single photon, prepared in $\rho=\mathbb{1}/2$ as one half of a polarization Bell pair.
+
+:::: {.tracks left="Theory" right="Photonic realization"}
+
+::: {.pair label="a"}
+::: {.col icon="switch"}
+**Control qubit** $\lvert+\rangle$ sets the causal order [2]
+:::
+::: {.col icon="timebins"}
+**Time bins** $\lvert e\rangle$, $\lvert l\rangle$ [3, 4]
+:::
+:::
+
+::: {.pair label="b"}
+::: {.col}
+**Lüders channel** of $A$:
+$$
+\mathcal{A}(\rho)=\sum_i P_i\,\rho\,P_i
+$$
+:::
+::: {.col icon="walkoff"}
+**Waveplates + calcite:** walk-off $\Delta\tau \gg \tau_{\text{coh}}$
+:::
+:::
+
+::: {.pair label="c"}
+::: {.col}
+**Projection of the control** onto $\lvert-\rangle$:
+$$
+p_- = \tfrac{1}{2}\,\mathrm{MED}_\rho^2
+$$
+:::
+::: {.col icon="npbs"}
+**Switch, delay, NPBS:** click in $d$ heralds $\lvert-\rangle$
+:::
+:::
+
+::::
+
+:::
+
+<!-- =====================================================================
+     ROW 3 — setup and the qubit signal
+     ===================================================================== -->
+:::: {.poster-grid widths="2.4fr, 1fr"}
+
+::: {.col}
+::: {.card title="Setup"}
+```{=typst}
+#setup
+```
+
+The commutativity of the temporal walk-offs induced by the crystals ensures the interference of the correct pair of dephased bins. Timescales: $\tau_{\text{coh}} = 3.3\,\text{ps} \ll \Delta\tau_{A,B} \approx \text{10–18}\,\text{ps} \ll \Delta t_c = 150\,\text{ns}$.
+:::
+:::
+
+::: {.col}
+::: {.card title="Qubits: expected signal"}
+![](figures/sim/signal_qubit.pdf){width=100%}
+
+With $\rho=\mathbb{1}/2$: $\;p_- = \tfrac{1}{4}\sin^2\theta$.
+:::
+:::
+
+::::
+
+<!-- =====================================================================
+     ROW 4 — clustering and conclusion
+     ===================================================================== -->
+:::: {.poster-grid widths="2.4fr, 1fr"}
+
+::: {.col}
+::: {.card title="Clustering observables by incompatibility"}
+$\mathrm{MED}$ of every pair $\;\rightarrow\;$ dissimilarity matrix $\;\rightarrow\;$ **k-medoids** $\;\rightarrow\;$ families of nearly compatible observables [1]
+
+:::: {.twocol}
+::: {.col}
+![](figures/sim/cluster_qubit.pdf){width=100%}
+:::
+::: {.col}
+![](figures/sim/cluster_qutrit.pdf){width=100%}
+:::
+::::
+:::
+:::
+
+::: {.col}
+::: {.card title="Conclusion and outlook"}
+::: {.checklist}
+- One projection probability certifies incompatibility of sharp observables, independent of $d$.
+- Commuting walk-offs ensure the correct dephased bins interfere.
+- The same signal clusters observables, also for $d=3$.
+:::
+
+::: {.nextbox}
+**Next:** higher-dimensional implementation (AOMs or time bins); unsharp measurements.
+:::
+
+::: {.smallrefs}
+[1] N. Gao *et al.*, PRL **130**, 170201 (2023).\
+[2] G. Chiribella *et al.*, PRA **88**, 022318 (2013).\
+[3] M. Antesberger *et al.*, PRX Quantum **5**, 010325 (2024).\
+[4] C. M. D. Richter *et al.*, PRX Quantum **7**, 010354 (2026).
+:::
+
+:::
+:::
+
+::::

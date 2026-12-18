@@ -21,6 +21,11 @@ $endfor$
 $if(poster-logo)$
   logo: "$poster-logo$",
 $endif$
+  header-logos: (
+$for(header-logos)$
+    "$header-logos$",
+$endfor$
+  ),
   footer-logos: (
 $for(footer-logos)$
     "$footer-logos$",
